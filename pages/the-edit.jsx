@@ -105,7 +105,6 @@ function OutfitCard({ outfit, onClick }) {
 
 function OutfitDetail({ outfit, allOutfits, onOpen, onClose }) {
   const [currentImg, setCurrentImg] = useState(0);
-  const useSpacedProductPhotos = outfit._id === "6accae52-539a-4001-a60d-3966e1c08e08";
   var allImages = [];
   if (outfit.image) allImages.push(outfit.image);
   if (outfit.images) allImages = allImages.concat(outfit.images);
@@ -164,34 +163,36 @@ function OutfitDetail({ outfit, allOutfits, onOpen, onClose }) {
 
       {outfit.items && outfit.items.length > 0 && (
         <div style={{ padding: "0 20px 20px" }}>
-          {useSpacedProductPhotos && <style>{`
-            .puffer-product-row { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
-            .puffer-product-photo { width: 160px; height: auto; flex: none; display: block; border-radius: 3px; }
-            .puffer-product-caption { display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; flex: 1; min-width: 0; gap: 8px; padding: 10px 14px; }
+          <style>{`
+            .edit-product-row { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+            .edit-product-photo { width: 160px; height: auto; flex: none; display: block; border-radius: 3px; }
+            .edit-product-caption { display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; flex: 1; min-width: 0; gap: 8px; padding: 10px 14px; }
+            .edit-product-caption > div { min-width: 0; overflow-wrap: anywhere; }
+            .edit-product-price { flex-shrink: 0; max-width: 48%; text-align: right; overflow-wrap: anywhere; }
             @media (max-width: 600px) {
-              .puffer-product-row { gap: 12px; }
-              .puffer-product-photo { width: clamp(103px, 30.77vw, 120px); }
-              .puffer-product-caption { padding-inline: 12px; }
+              .edit-product-row { gap: 12px; }
+              .edit-product-photo { width: clamp(103px, 30.77vw, 120px); }
+              .edit-product-caption { padding-inline: 12px; }
             }
             @media (max-width: 345px) {
-              .puffer-product-row { gap: 10px; }
-              .puffer-product-caption { padding: 8px 9px; gap: 6px; }
-              .puffer-product-caption p { line-height: 1.3; }
+              .edit-product-row { gap: 10px; }
+              .edit-product-caption { padding: 8px 9px; gap: 6px; }
+              .edit-product-caption p { line-height: 1.3; }
             }
-          `}</style>}
+          `}</style>
           <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "14px" }}>
             <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "10px", letterSpacing: "2.5px", textTransform: "uppercase", color: c.muted }}>THE BREAKDOWN</span>
             <div style={{ flex: 1, height: "1px", background: c.pale }} />
           </div>
           {outfit.items.map(function (item, i) {
-            var photoDimensions = useSpacedProductPhotos && item.image?.asset?._ref?.match(/-(\d+)x(\d+)-[a-z0-9]+$/i);
+            var photoDimensions = item.image?.asset?._ref?.match(/-(\d+)x(\d+)-[a-z0-9]+$/i);
             var captionHeight = photoDimensions ? 2 + 80 * Number(photoDimensions[2]) / Number(photoDimensions[1]) : 102;
-            var itemContent = useSpacedProductPhotos && item.image ? (
-              <div className="puffer-product-row" style={{ cursor: item.link ? "pointer" : "default" }}>
-                <img className="puffer-product-photo" src={urlFor(item.image).width(480).url()} alt={item.piece} />
-                <div className="puffer-product-caption" style={{ minHeight: captionHeight, border: "1px solid " + c.pale, borderRadius: "3px", background: c.white }}>
+            var itemContent = item.image ? (
+              <div className="edit-product-row" style={{ cursor: item.link ? "pointer" : "default" }}>
+                <img className="edit-product-photo" src={urlFor(item.image).width(480).url()} alt={item.piece} />
+                <div className="edit-product-caption" style={{ minHeight: captionHeight, border: "1px solid " + c.pale, borderRadius: "3px", background: c.white }}>
                   <div><p style={{ fontFamily: "'DM Serif Display', serif", fontSize: "15px", fontStyle: "italic", margin: "0 0 2px", color: c.black }}>{item.piece}</p><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "12px", color: c.muted }}>{item.brand}</span></div>
-                  <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "13px", fontWeight: "600", color: c.red, flexShrink: 0, whiteSpace: "nowrap" }}>{item.price}</span>
+                  <span className="edit-product-price" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "13px", fontWeight: "600", color: c.red }}>{item.price}</span>
                 </div>
               </div>
             ) : (
