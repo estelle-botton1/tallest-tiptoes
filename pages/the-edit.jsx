@@ -158,7 +158,7 @@ function OutfitDetail({ outfit, allOutfits, onOpen, onClose }) {
       </div>
 
 
-      {outfit.note && (<div style={{ padding: "12px 20px 20px" }}><div style={{ padding: "16px", background: c.parchment, borderRadius: "3px", borderLeft: "3px solid " + c.red }}><p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "14px", fontStyle: "italic", color: c.ink, margin: "0", lineHeight: "1.6" }}>{outfit.note}</p></div></div>)}
+      {outfit.note && (<div style={{ padding: "12px 20px 20px" }}><div style={{ padding: "16px", background: c.parchment, borderRadius: "3px", borderLeft: "3px solid " + c.red }}><p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: outfit._id === "6accae52-539a-4001-a60d-3966e1c08e08" ? "18px" : "14px", fontStyle: "italic", color: c.ink, margin: "0", lineHeight: "1.6" }}>{outfit.note}</p></div></div>)}
 
 
       {outfit.items && outfit.items.length > 0 && (
