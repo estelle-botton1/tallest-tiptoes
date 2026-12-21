@@ -7,6 +7,7 @@ import TheShop from "../pages/the-shop";
 import HisNotHers from "../pages/his-not-hers";
 import TheGuide from "../pages/the-guide";
 import About from "../pages/about";
+import PersonalStyling from "../pages/personal-styling";
 
 function ScrollToTop() {
   var location = useLocation();
@@ -28,6 +29,7 @@ function App() {
         <Route path="/his-not-hers" element={<HisNotHers />} />
         <Route path="/the-guide" element={<TheGuide />} />
         <Route path="/about" element={<About />} />
+        <Route path="/personal-styling" element={<PersonalStyling />} />
       </Routes>
     </BrowserRouter>
   );
