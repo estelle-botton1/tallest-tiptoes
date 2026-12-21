@@ -11,6 +11,7 @@ var c = {
 
 var sections = [
   { name: "Home", path: "/" },
+  { name: "Personal Styling", path: "/personal-styling", bold: true },
   { name: "The Edit", path: "/the-edit" },
   { name: "The Forum", path: "/the-forum" },
   { name: "The Guide", path: "/the-guide" },
@@ -49,8 +50,8 @@ export default function NavBar() {
         background: c.cream,
         borderBottom: menuOpen ? "1px solid " + c.pale : "none",
         zIndex: 49,
-        maxHeight: menuOpen ? "400px" : "0px",
-        overflow: "hidden",
+        maxHeight: menuOpen ? "calc(100dvh - 65px)" : "0px",
+        overflowY: menuOpen ? "auto" : "hidden",
         transition: "max-height 0.35s ease",
         boxSizing: "border-box",
       }}>
@@ -67,8 +68,8 @@ export default function NavBar() {
                   padding: "14px 0",
                   fontFamily: "'Cormorant Garamond', serif",
                   fontSize: "18px",
-                  fontWeight: "400",
-                  color: isActive ? c.black : c.muted,
+                  fontWeight: section.bold ? "700" : "400",
+                  color: section.bold || isActive ? c.black : c.muted,
                   textDecoration: "none",
                   borderBottom: i < sections.length - 1 ? "1px solid " + c.pale : "none",
                 }}

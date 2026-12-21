@@ -263,6 +263,9 @@ export default function Homepage() {
       </section>
 
       <Divider />
+      <div style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "44px", padding: "0 20px 16px", margin: "-12px 0 0", boxSizing: "content-box" }}>
+        <Link to="/personal-styling" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", color: "#96382e", textDecoration: "underline", textUnderlineOffset: "3px", font: "700 19px/1.12 Cormorant Garamond, Georgia, serif" }}>Book a styling session with me →</Link>
+      </div>
       <SubscribeBox />
       <HonestyBox />
 
