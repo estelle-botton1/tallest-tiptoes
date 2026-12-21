@@ -150,12 +150,58 @@ export default function Homepage() {
   return (
     <div style={{ minHeight: "100vh", background: c.cream, fontFamily: "'Playfair Display', Georgia, serif", color: c.black }}>
       <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
-      <NavBar />
-      <HeroDynamic />
-      <div style={{ textAlign: "center", padding: "0 24px 4px" }}>
-        <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "16px", fontStyle: "italic", color: c.ink, margin: 0 }}>New here? Start with The Edit - tap a look to shop it.</p>
+      <style>{`
+        @media (max-width: 600px) {
+          .home-masthead-nav > div > div:last-child { height: 0 !important; }
+          .home-masthead-nav nav {
+            position: absolute !important;
+            background: transparent !important;
+            backdrop-filter: none !important;
+            border: 0 !important;
+            pointer-events: none;
+          }
+          .home-masthead-nav nav > div:first-child {
+            flex: 0 0 44px;
+            min-height: 44px;
+            padding: 12px 0 !important;
+            margin-top: -8px;
+            pointer-events: auto;
+          }
+          .home-masthead-nav nav > a {
+            top: 12px;
+            font-size: 21px !important;
+            line-height: 1.2;
+            white-space: nowrap;
+            pointer-events: auto;
+          }
+          .home-masthead-art > div { padding-top: 39px !important; }
+          .home-masthead-art > div > div {
+            aspect-ratio: 720 / 205 !important;
+            container-type: inline-size;
+          }
+          .home-masthead-art svg { top: -6.6cqw !important; }
+          .home-masthead-art img {
+            width: 23.3333%;
+            height: auto !important;
+            top: -6.357cqw !important;
+          }
+          .home-intro { padding: 1px 18px 4px !important; }
+          .home-intro > p {
+            font-size: 18px !important;
+            font-weight: 500;
+            line-height: 1.25;
+            text-wrap: balance;
+          }
+          .home-intro-edit { white-space: nowrap; }
+          .home-first-divider > div { padding: 22px 0 !important; }
+        }
+      `}</style>
+      <div className="home-masthead-nav"><NavBar /></div>
+      <div className="home-masthead-art"><HeroDynamic /></div>
+      <div className="home-intro" style={{ textAlign: "center", padding: "0 24px 4px" }}>
+        <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "16px", fontStyle: "italic", color: c.ink, margin: 0 }}>New here? Start with <span className="home-intro-edit">The Edit</span> - tap a look to shop it.</p>
       </div>
-      <BorderDivider />
+      <div className="home-first-divider"><BorderDivider /></div>
 
       <section style={{ padding: "0 20px", position: "relative", ...fadeIn(0.2) }}>
         <Link to="/the-edit" style={{ position: "absolute", top: "-5px", right: "20px", opacity: 0.15, zIndex: 2 }}><FigureWalking /></Link>
