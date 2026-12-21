@@ -11,11 +11,11 @@ var c = {
 
 var sections = [
   { name: "Home", path: "/" },
-  { name: "The Forum", path: "/the-forum" },
   { name: "The Edit", path: "/the-edit" },
-  { name: "The Shop", path: "/the-shop" },
+  { name: "The Forum", path: "/the-forum" },
   { name: "The Guide", path: "/the-guide" },
   { name: "His Not Hers", path: "/his-not-hers" },
+  { name: "The Shop", path: "/the-shop" },
   { name: "About", path: "/about" },
 ];
 
