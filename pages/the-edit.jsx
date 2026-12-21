@@ -222,7 +222,7 @@ function OutfitDetail({ outfit, allOutfits, onOpen, onClose }) {
           <div onClick={function () { onOpen(nextOutfit); }} style={{ cursor: "pointer" }}>
             <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: "19px", fontStyle: "italic", margin: "0", lineHeight: "1.3", color: c.black }}>{nextOutfit.title}</p>
             {nextOutfit.mood && (<p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "13px", color: c.muted, margin: "4px 0 0" }}>{nextOutfit.mood}</p>)}
-            <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "13px", fontWeight: "600", color: c.red, margin: "8px 0 0", textDecoration: "underline" }}>Next outfit →</p>
+            <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "27px", fontWeight: "600", color: c.red, margin: "2px 0 0", textDecoration: "underline", lineHeight: "1.25", minHeight: "44px", display: "flex", alignItems: "center" }}>Next outfit →</p>
           </div>
         </div>
       )}
