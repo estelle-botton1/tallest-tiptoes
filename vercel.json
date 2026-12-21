@@ -2,6 +2,16 @@
   "rewrites": [
     { "source": "/privacy-policy", "destination": "/privacy-policy.html" },
     { "source": "/terms-and-conditions", "destination": "/terms-and-conditions.html" },
+    {
+      "source": "/the-guide",
+      "has": [{ "type": "query", "key": "guide", "value": "(?<entry>[A-Za-z0-9][A-Za-z0-9_.-]{0,127})" }],
+      "destination": "/api/share-preview?kind=guide&entry=:entry"
+    },
+    {
+      "source": "/the-edit",
+      "has": [{ "type": "query", "key": "outfit", "value": "(?<entry>[A-Za-z0-9][A-Za-z0-9_.-]{0,127})" }],
+      "destination": "/api/share-preview?kind=outfit&entry=:entry"
+    },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
