@@ -71,6 +71,14 @@ function EditPreview() {
   if (outfits.length === 0) { return (<Link to="/the-edit" style={{ textDecoration: "none", color: "inherit", display: "block" }}><div style={{ display: "flex", gap: "10px" }}><div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "10px" }}><div style={{ height: "210px", background: "linear-gradient(160deg, " + c.warm + ", " + c.parchment + ")", borderRadius: "3px" }} /><div style={{ height: "150px", background: "linear-gradient(160deg, " + c.parchment + ", " + c.cream + ")", borderRadius: "3px" }} /></div><div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "10px", marginTop: "28px" }}><div style={{ height: "190px", background: "linear-gradient(160deg, " + c.cream + ", " + c.warm + "66)", borderRadius: "3px" }} /><div style={{ height: "170px", background: "linear-gradient(160deg, " + c.pale + ", " + c.cream + ")", borderRadius: "3px" }} /></div></div></Link>); }
   var left = outfits.filter(function (_, i) { return i % 2 === 0; });
   var right = outfits.filter(function (_, i) { return i % 2 === 1; });
+    var orderedOutfits = outfits.slice();
+    var pufferIndex = orderedOutfits.findIndex(function (o) { return /puffer/i.test(o.title || ""); });
+    if (pufferIndex !== -1 && pufferIndex !== 2) {
+          var puffer = orderedOutfits.splice(pufferIndex, 1)[0];
+          orderedOutfits.splice(Math.min(2, orderedOutfits.length), 0, puffer);
+    }
+    left = orderedOutfits.filter(function (_, i) { return i % 2 === 0; });
+    right = orderedOutfits.filter(function (_, i) { return i % 2 === 1; });
   return (
     <div>
       <div style={{ display: "flex", gap: "10px" }}>
