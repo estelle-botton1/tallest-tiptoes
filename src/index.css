@@ -19,3 +19,11 @@ img {
   max-width: 100%;
   height: auto;
 }
+
+/* Net-a-Porter cart cover is a wide logo: show the whole name on phones. */
+@media (max-width: 600px) {
+  img[src*="0a11fc293e95f63f200204fecdbf0e068d1b836b"] {
+    object-fit: contain !important;
+    background: #000;
+  }
+}
