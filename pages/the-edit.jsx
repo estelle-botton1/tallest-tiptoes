@@ -55,6 +55,15 @@ export default function TheEdit() {
 
 
   var filtered = activeMood === "All" ? outfits : outfits.filter(function (o) { return o.mood === activeMood; });
+  // Puffers sit under the two just-updated vacation edits, as on the homepage.
+  var ordered = filtered.slice();
+  var pufferIndex = ordered.findIndex(function (o) { return /puffer/i.test(o.title || ""); });
+  var lastUpdatedIndex = ordered.reduce(function (last, o, i) { return UPDATED_IDS.indexOf(o._id) !== -1 ? i : last; }, -1);
+  if (pufferIndex !== -1 && pufferIndex < lastUpdatedIndex) {
+    var puffer = ordered.splice(pufferIndex, 1)[0];
+    ordered.splice(lastUpdatedIndex, 0, puffer);
+  }
+  filtered = ordered;
   var leftCol = filtered.filter(function (_, i) { return i % 2 === 0; });
   var rightCol = filtered.filter(function (_, i) { return i % 2 === 1; });
 
@@ -88,12 +97,21 @@ export default function TheEdit() {
 }
 
 
+var UPDATED_IDS = ["f9b9173d-ff67-48a3-bbad-2d13d355172e", "21f5effd-b71b-4d18-8477-96d4e19f280d"];
+
+
+function UpdatedSticker() {
+  return <span data-edit-updated="true" style={{ position: "absolute", zIndex: 12, top: "8px", right: "8px", padding: "5px 9px 4px", minHeight: "22px", display: "grid", placeItems: "center", borderRadius: "2px", background: c.red, color: "#fff8ef", font: "700 12px/1 Cormorant Garamond, Georgia, serif", letterSpacing: "1.1px", textTransform: "uppercase", boxShadow: "0 1px 3px #24160e33", pointerEvents: "none" }}>Just Updated</span>;
+}
+
+
 function OutfitCard({ outfit, onClick }) {
   var h = 260 + (outfit._id ? outfit._id.charCodeAt(0) % 80 : 40);
   return (
     <div onClick={onClick} style={{ cursor: "pointer", marginBottom: "12px" }}>
       <div style={{ height: h + "px", borderRadius: "3px", overflow: "hidden", background: outfit.image ? "none" : "linear-gradient(160deg, " + c.warm + ", " + c.parchment + ")", display: "flex", alignItems: "center", justifyContent: "center", position: "relative" }}>
         {outfit.image ? (<img src={urlFor(outfit.image).width(400).url()} alt={outfit.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />) : (<span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "9px", color: c.muted, opacity: 0.4 }}>PHOTO</span>)}
+        {UPDATED_IDS.indexOf(outfit._id) !== -1 && <UpdatedSticker />}
         {outfit.date && (<div style={{ position: "absolute", bottom: "8px", left: "8px", background: c.cream + "CC", padding: "3px 8px", borderRadius: "2px" }}><span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "10px", color: c.ink }}>{new Date(outfit.date).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span></div>)}
       </div>
       <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: "14px", fontStyle: "italic", margin: "8px 0 0", lineHeight: "1.3", color: c.black }}>{outfit.title}</p>
